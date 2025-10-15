@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🌦️ Weather App</title>
+  <link rel="stylesheet" href="style.css" id="main-style" />
+  <script defer src="/js/script.js"></script>
+</head>
+<body>
+  <div class="rain"></div> <!-- Rain container added here -->
+  <div class="container">
+    <!-- Dark Mode Toggle -->
+    <div class="toggle-container">
+      <label class="toggle-switch">
+        <input type="checkbox" id="dark-mode-toggle">
+        <span class="slider round"></span>
+      </label>
+      <span class="toggle-label">Dark Mode</span>
+    </div>
+
+    <h1>🌍 Live Weather Dashboard</h1>
+
+    <!-- Clock + Date -->
+    <div class="date-time">
+      <div id="clock">--:--:--</div>
+      <div id="date">--/--/----</div>
+      <div id="season">Season: --</div>
+    </div>
+
+    <!-- Search -->
+    <form action="/" method="POST">
+      <input type="text" name="city" placeholder="Enter city name" required />
+      <button type="submit">Get Weather</button>
+    </form>
+
+    <!-- Result -->
+    <% if (weather) { %>
+      <div class="weather-box">
+        <h2><%= weather.city %></h2>
+        <img
+          src="http://openweathermap.org/img/wn/<%= weather.icon %>@2x.png"
+          alt="Weather Icon"
+          class="weather-icon"
+        />
+        <div class="weather-temp"><%= Math.round(weather.temp) %>°C</div>
+        <p class="weather-desc"><%= weather.description %></p>
+        <div class="day-night <%= weather.isDay ? 'day' : 'night' %>">
+          <%= weather.isDay ? "🌞 Day" : "🌙 Night" %>
+        </div>
+      </div>
+    <% } %>
+
+    <% if (error) { %>
+      <p class="error"><%= error %></p>
+    <% } %>
+  </div>
+</body>
+</html>
